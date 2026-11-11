@@ -9,6 +9,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-11
+
+### Fixed
+
+- The README stack icons load from the icon project's own repository at a fixed commit. The old host refuses every request, so they showed as broken images
+
 ## [1.1.0] - 2026-11-03
 
 ### Added

@@ -31,28 +31,7 @@ https://github.com/user-attachments/assets/58bd4d04-e2ed-466e-9ed1-12fc8279b9ec
 
 ## How It Fits Together
 
-```mermaid
-flowchart LR
-    subgraph INPUTS["Inputs"]
-        PWR["Power button<br/>D2"]
-        MODE["Mode button<br/>D3"]
-        LDR["LDR light sensor<br/>A0"]
-    end
-    subgraph MCU["Arduino Uno"]
-        LOOP["Main loop<br/>debounce, state machine<br/>and brightness mapping"]
-        PATTERNS["Patterns<br/>Colour Wipe, Smooth RGB Fade,<br/>Fire Effect, Rainbow Cycle"]
-    end
-    subgraph CUBE["4x4x4 cube, 64 WS2812B LEDs"]
-        L1["Layer 1<br/>16 LEDs"] --> L2["Layer 2<br/>16 LEDs"] --> L3["Layer 3<br/>16 LEDs"] --> L4["Layer 4<br/>16 LEDs"]
-    end
-    PWR -- "toggles on and off" --> LOOP
-    MODE -- "next pattern" --> LOOP
-    LDR -- "0 to 1023" --> LOOP
-    LOOP -- "selects one, brightness 20 to 255" --> PATTERNS
-    PATTERNS -- "one data line on D6" --> L1
-    LOOP -- "100 ms beep on D4" --> BUZZ["Buzzer"]
-    LOOP -- "9600 baud" --> SERIAL["Serial monitor<br/>state and sensor readings"]
-```
+The power button on D2 turns the cube on and off and the mode button on D3 moves to the next pattern. The buzzer on D4 beeps for 100 ms and the serial monitor prints the state and the light reading.
 
 One data wire leaves D6 and runs through all 64 LEDs in a single chain, so each pattern writes the whole cube in one pass. The LDR reading sets the brightness for every frame and the two buttons are polled with software debounce, so the animations never block input.
 
@@ -60,7 +39,7 @@ One data wire leaves D6 and runs through all 64 LEDs in a single chain, so each 
 
 <div align="center">
 
-| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" alt="Arduino" width="60" /> | <img src="https://techstack-generator.vercel.app/cpp-icon.svg" alt="C++" width="60" /> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" width="60" /> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" width="60" /> | <img src="https://techstack-generator.vercel.app/github-icon.svg" alt="GitHub" width="60" /> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" width="60" /> |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" alt="Arduino" width="60" /> | <img src="https://cdn.jsdelivr.net/gh/qkrdmstlr3/techstack-generator@1a8656741692dfe08effc82600f4d0d4bb87d420/static/cpp-icon.svg" alt="C++" width="60" /> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" width="60" /> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" width="60" /> | <img src="https://cdn.jsdelivr.net/gh/qkrdmstlr3/techstack-generator@1a8656741692dfe08effc82600f4d0d4bb87d420/static/github-icon.svg" alt="GitHub" width="60" /> | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" width="60" /> |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | **Arduino** | **C++** | **C** | **Git** | **GitHub** | **VS Code** |
 
